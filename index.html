@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Entre na lista de espera de A Versão que Não é Sua — um curso da RUAH Society sobre autoconhecimento e identidade autêntica.">
+<meta name="theme-color" content="#0F0F1A">
+<meta property="og:title" content="Lista de Espera — A Versão que Não é Sua · RUAH Society">
+<meta property="og:description" content="Identifique e desmonte a versão de si mesma que foi construída para agradar, sobreviver e pertencer.">
+<meta property="og:type" content="website">
+<title>Lista de Espera — A Versão que Não é Sua · RUAH Society</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --deep:    #0F0F1A;
+    --deep2:   #13131F;
+    --violet:  #7B6EAB;
+    --violet2: rgba(123,110,171,0.15);
+    --gold:    #C4A882;
+    --gold2:   rgba(196,168,130,0.12);
+    --lav:     #F2EFF9;
+    --lav2:    rgba(242,239,249,0.07);
+    --muted:   rgba(242,239,249,0.45);
+    --border:  rgba(242,239,249,0.08);
+    --borderg: rgba(196,168,130,0.2);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--deep);
+    color: var(--lav);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* skip-to-content para acessibilidade */
+  .skip-link {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: var(--violet);
+    color: var(--lav);
+    padding: 8px 16px;
+    font-size: 0.8rem;
+    z-index: 100;
+    transition: top 0.2s;
+  }
+  .skip-link:focus { top: 0; }
+
+  /* NOISE TEXTURE */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* GLOW */
+  .glow {
+    position: fixed;
+    top: -30vh;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80vw;
+    height: 60vh;
+    background: radial-gradient(ellipse, rgba(123,110,171,0.1) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+    will-change: transform;
+  }
+
+  /* LAYOUT */
+  .wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  /* NAV */
+  nav {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    padding: 2.5rem 1.5rem 0;
+  }
+
+  .brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+  }
+
+  .brand-name {
+    font-size: 11px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+  }
+
+  .brand-line {
+    width: 32px;
+    height: 1px;
+    background: var(--borderg);
+  }
+
+  /* HERO */
+  .hero {
+    padding: 5rem 0 4rem;
+    text-align: center;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 2rem;
+  }
+
+  .hero-eyebrow::before,
+  .hero-eyebrow::after {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: var(--borderg);
+  }
+
+  .hero-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.4rem, 8vw, 4.2rem);
+    line-height: 1.05;
+    color: var(--lav);
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-subtitle {
+    font-size: clamp(0.85rem, 2.5vw, 0.95rem);
+    color: var(--muted);
+    margin: 1.5rem auto 0;
+    max-width: 480px;
+    line-height: 1.75;
+  }
+
+  /* DIVIDER */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 3rem 0;
+  }
+
+  .divider::before,
+  .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .divider-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--violet);
+    opacity: 0.6;
+  }
+
+  /* PROMESSA */
+  .promise {
+    background: var(--lav2);
+    border: 1px solid var(--border);
+    border-left: 2px solid var(--violet);
+    border-radius: 4px;
+    padding: 1.6rem 1.8rem;
+    margin-bottom: 1rem;
+  }
+
+  .promise-label {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--violet);
+    font-weight: 500;
+    margin-bottom: 0.8rem;
+  }
+
+  .promise-text {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem;
+    line-height: 1.55;
+    color: var(--lav);
+    font-style: italic;
+  }
+
+  /* PARA QUEM */
+  .paraquem { margin: 2.5rem 0; }
+
+  .paraquem-title {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+    margin-bottom: 1.2rem;
+    text-align: center;
+  }
+
+  .paraquem-items {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .paraquem-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.55;
+    padding: 0.75rem 1rem;
+    background: var(--lav2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    transition: border-color 0.2s;
+  }
+
+  .paraquem-item:hover { border-color: rgba(123,110,171,0.3); }
+
+  .paraquem-dash {
+    color: var(--violet);
+    flex-shrink: 0;
+    margin-top: 1px;
+    font-size: 0.9rem;
+    aria-hidden: true;
+  }
+
+  /* O QUE É */
+  .oque {
+    background: var(--gold2);
+    border: 1px solid var(--borderg);
+    border-radius: 4px;
+    padding: 1.6rem 1.8rem;
+    margin: 2rem 0;
+  }
+
+  .oque-label {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 0.8rem;
+  }
+
+  .oque-text {
+    font-size: 0.9rem;
+    color: var(--lav);
+    line-height: 1.75;
+  }
+
+  /* BENEFÍCIOS */
+  .beneficios { margin: 2.5rem 0; }
+
+  .beneficio {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .beneficio:last-child { border-bottom: none; }
+
+  .beneficio-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem;
+    color: var(--violet);
+    opacity: 0.4;
+    line-height: 1;
+    min-width: 1.6rem;
+    padding-top: 2px;
+    aria-hidden: true;
+  }
+
+  .beneficio-text {
+    font-size: 0.87rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .beneficio-text strong {
+    color: var(--lav);
+    font-weight: 500;
+    display: block;
+    margin-bottom: 2px;
+    font-size: 0.9rem;
+  }
+
+  /* FORM SECTION */
+  .form-section { margin: 3rem 0 4rem; }
+
+  .form-header {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  .form-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.6rem;
+    color: var(--lav);
+    margin-bottom: 0.5rem;
+  }
+
+  .form-desc {
+    font-size: 0.83rem;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  /* FORM CARD */
+  .form-card {
+    background: var(--deep2);
+    border: 1px solid var(--border);
+    border-top: 2px solid var(--violet);
+    border-radius: 8px;
+    padding: 2.2rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .form-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 100px;
+    background: radial-gradient(ellipse at 50% 0%, rgba(123,110,171,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .fc-eyebrow {
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--violet);
+    font-weight: 500;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .fc-eyebrow::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(123,110,171,0.2);
+  }
+
+  .fc-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem;
+    color: var(--lav);
+    margin-bottom: 0.3rem;
+  }
+
+  .fc-desc {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-bottom: 1.8rem;
+    line-height: 1.6;
+  }
+
+  /* CAMPOS */
+  .field { margin-bottom: 1.1rem; }
+
+  .field-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(242,239,249,0.5);
+    font-weight: 500;
+    margin-bottom: 0.45rem;
+  }
+
+  .optional-tag {
+    font-size: 9px;
+    letter-spacing: 0.04em;
+    text-transform: none;
+    color: rgba(242,239,249,0.22);
+    font-weight: 300;
+  }
+
+  .field-input {
+    width: 100%;
+    background: rgba(242,239,249,0.04);
+    border: 1px solid rgba(242,239,249,0.1);
+    border-radius: 4px;
+    padding: 0.78rem 1rem;
+    color: var(--lav);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    font-size: 0.875rem;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  .field-input:focus {
+    border-color: rgba(123,110,171,0.6);
+    background: rgba(123,110,171,0.05);
+    box-shadow: 0 0 0 3px rgba(123,110,171,0.12);
+  }
+
+  .field-input::placeholder { color: rgba(242,239,249,0.18); }
+  .field-input.error { border-color: rgba(220,80,80,0.6); }
+  .field-input.error:focus { box-shadow: 0 0 0 3px rgba(220,80,80,0.1); }
+
+  .field-error {
+    font-size: 0.72rem;
+    color: rgba(220,100,100,0.85);
+    margin-top: 0.35rem;
+    display: none;
+  }
+
+  .field-error.visible { display: block; }
+
+  /* CTA */
+  .cta-btn {
+    width: 100%;
+    margin-top: 0.6rem;
+    background: var(--violet);
+    border: none;
+    border-radius: 4px;
+    padding: 0.95rem 1.5rem;
+    color: var(--lav);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 0.875rem;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+  }
+
+  .cta-btn:hover:not(:disabled) {
+    background: #6B5E9B;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 20px rgba(123,110,171,0.25);
+  }
+
+  .cta-btn:focus-visible {
+    outline: 2px solid var(--violet);
+    outline-offset: 3px;
+  }
+
+  .cta-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .cta-arrow { transition: transform 0.2s; display: inline-block; }
+  .cta-btn:hover:not(:disabled) .cta-arrow { transform: translateX(4px); }
+
+  /* PRIVACIDADE */
+  .form-privacy {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    font-size: 0.72rem;
+    color: rgba(242,239,249,0.25);
+    line-height: 1.55;
+  }
+
+  .form-privacy-dot { color: var(--violet); flex-shrink: 0; }
+
+  .form-divider {
+    height: 1px;
+    background: rgba(242,239,249,0.06);
+    margin: 1.4rem 0 1.2rem;
+  }
+
+  /* MINI BENEFÍCIOS */
+  .fc-beneficios {
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+  }
+
+  .fc-beneficio {
+    flex: 1;
+    min-width: 110px;
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    font-size: 0.72rem;
+    color: rgba(242,239,249,0.32);
+    line-height: 1.5;
+  }
+
+  .fc-beneficio-dot {
+    color: var(--gold);
+    flex-shrink: 0;
+    font-size: 0.55rem;
+    margin-top: 3px;
+  }
+
+  /* CONFIRMAÇÃO */
+  .form-success {
+    display: none;
+    text-align: center;
+    padding: 2rem 1rem;
+    animation: fadeIn 0.4s ease;
+  }
+
+  .form-success.visible { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .success-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: rgba(123,110,171,0.12);
+    border: 1px solid rgba(123,110,171,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.2rem;
+    font-size: 1.3rem;
+    color: var(--violet);
+  }
+
+  .success-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem;
+    color: var(--lav);
+    margin-bottom: 0.5rem;
+  }
+
+  .success-desc {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 340px;
+    margin: 0 auto;
+  }
+
+  .success-detail {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 1.2rem;
+    font-size: 0.75rem;
+    color: var(--gold);
+    background: var(--gold2);
+    border: 1px solid var(--borderg);
+    border-radius: 99px;
+    padding: 0.4rem 1rem;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 1.5rem;
+    text-align: center;
+    font-size: 0.72rem;
+    color: rgba(242,239,249,0.25);
+    letter-spacing: 0.06em;
+  }
+
+  footer span { color: var(--gold); opacity: 0.6; }
+
+  /* RESPONSIVO */
+  @media (max-width: 480px) {
+    .hero { padding: 3.5rem 0 2.5rem; }
+    .promise { padding: 1.3rem; }
+    .oque { padding: 1.3rem; }
+    .form-card { padding: 1.6rem 1.2rem; }
+    .fc-beneficios { flex-direction: column; gap: 0.5rem; }
+    .wrapper { padding: 0 1rem; }
+  }
+
+  @media (max-width: 360px) {
+    .hero-title { font-size: 2rem; }
+    .form-card { padding: 1.2rem 1rem; }
+  }
+
+  /* REDUZ MOVIMENTO PARA ACESSIBILIDADE */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#waitlist-form">Ir para o formulário</a>
+
+<div class="glow" aria-hidden="true"></div>
+
+<!-- NAV -->
+<nav aria-label="Navegação principal">
+  <a class="brand" href="#" aria-label="RUAH Society — página inicial">
+    <span class="brand-name">RUAH Society</span>
+    <span class="brand-line" aria-hidden="true"></span>
+  </a>
+</nav>
+
+<!-- HERO -->
+<div class="wrapper">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-eyebrow" aria-hidden="true">Lista de espera</div>
+    <h1 class="hero-title" id="hero-title">A Versão que<br><em>Não é Sua</em></h1>
+    <p class="hero-subtitle">
+      Um curso para identificar e desmontar a versão de si mesma que foi construída para agradar, sobreviver e pertencer — e começar a reconhecer quem você é quando ninguém está olhando.
+    </p>
+  </section>
+
+  <!-- PROMESSA -->
+  <div class="promise" role="region" aria-label="A promessa do curso">
+    <div class="promise-label" aria-hidden="true">A promessa</div>
+    <p class="promise-text">Sair sabendo distinguir o que é genuinamente seu do que foi absorvido do ambiente — e tendo ferramentas práticas para tomar decisões a partir disso.</p>
+  </div>
+
+  <div class="divider" aria-hidden="true"><div class="divider-dot"></div></div>
+
+  <!-- PARA QUEM -->
+  <section class="paraquem" aria-labelledby="paraquem-title">
+    <div class="paraquem-title" id="paraquem-title">Este curso é para você se</div>
+    <ul class="paraquem-items" role="list">
+      <li class="paraquem-item">
+        <span class="paraquem-dash" aria-hidden="true">—</span>
+        <span>Você sente que se molda para cada pessoa e no final não se reconhece</span>
+      </li>
+      <li class="paraquem-item">
+        <span class="paraquem-dash" aria-hidden="true">—</span>
+        <span>Você não confia nas suas próprias escolhas porque não sabe se elas partem de você</span>
+      </li>
+      <li class="paraquem-item">
+        <span class="paraquem-dash" aria-hidden="true">—</span>
+        <span>Você se sente uma versão diferente em cada contexto — e isso cansa</span>
+      </li>
+      <li class="paraquem-item">
+        <span class="paraquem-dash" aria-hidden="true">—</span>
+        <span>Você sabe que algo não está certo, mas não consegue nomear o quê</span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- O QUE É -->
+  <div class="oque" role="region" aria-label="O que você vai percorrer no curso">
+    <div class="oque-label" aria-hidden="true">O que você vai percorrer</div>
+    <p class="oque-text">
+      Do diagnóstico de quais versões de você mesma você reconhece, passando por como esse padrão foi criado, como identificar em tempo real quando você está performando, como separar o que é genuinamente seu do que foi absorvido — até se reposicionar nas relações onde essa versão foi construída e tomar decisões a partir de quem você realmente é.
+    </p>
+  </div>
+
+  <div class="divider" aria-hidden="true"><div class="divider-dot"></div></div>
+
+  <!-- BENEFÍCIOS DA LISTA -->
+  <section class="beneficios" aria-labelledby="beneficios-title">
+    <h2 class="sr-only" id="beneficios-title" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Benefícios de entrar na lista</h2>
+    <div class="beneficio">
+      <div class="beneficio-num" aria-hidden="true">1</div>
+      <div class="beneficio-text">
+        <strong>Acesso antes de todo mundo</strong>
+        Quando o curso abrir, você recebe o aviso antes do anúncio público — com tempo de sobra para decidir.
+      </div>
+    </div>
+    <div class="beneficio">
+      <div class="beneficio-num" aria-hidden="true">2</div>
+      <div class="beneficio-text">
+        <strong>Preço exclusivo de lista</strong>
+        Quem está na lista entra por um valor que não vai existir depois. Não é desconto por tempo — é reconhecimento por chegar primeiro.
+      </div>
+    </div>
+    <div class="beneficio">
+      <div class="beneficio-num" aria-hidden="true">3</div>
+      <div class="beneficio-text">
+        <strong>Janela própria de compra</strong>
+        A lista recebe a abertura do carrinho com antecedência. Você não disputa com ninguém.
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMULÁRIO -->
+  <div class="form-section">
+    <div class="form-header">
+      <h2 class="form-title">Reserve seu lugar</h2>
+      <p class="form-desc">Preencha abaixo. Você não está comprando nada agora — só garantindo prioridade quando o curso abrir.</p>
+    </div>
+
+    <div class="form-card">
+      <div class="fc-eyebrow" aria-hidden="true">Lista de espera</div>
+      <div class="fc-title" aria-hidden="true">Entre na lista</div>
+      <p class="fc-desc">Você não está comprando nada agora — só garantindo prioridade quando o curso abrir.</p>
+
+      <form id="waitlist-form" novalidate aria-label="Formulário de lista de espera">
+        <div class="field">
+          <label class="field-label" for="nome">Nome</label>
+          <input
+            class="field-input"
+            type="text"
+            id="nome"
+            name="nome"
+            placeholder="Como você se chama?"
+            autocomplete="given-name"
+            aria-required="true"
+            aria-describedby="nome-error"
+          />
+          <div class="field-error" id="nome-error" role="alert" aria-live="polite">Por favor, informe seu nome.</div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="email">E-mail</label>
+          <input
+            class="field-input"
+            type="email"
+            id="email"
+            name="email"
+            placeholder="seu@email.com"
+            autocomplete="email"
+            aria-required="true"
+            aria-describedby="email-error"
+            inputmode="email"
+          />
+          <div class="field-error" id="email-error" role="alert" aria-live="polite">Por favor, informe um e-mail válido.</div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="instagram">
+            Instagram
+            <span class="optional-tag">(opcional)</span>
+          </label>
+          <input
+            class="field-input"
+            type="text"
+            id="instagram"
+            name="instagram"
+            placeholder="@seu.perfil"
+            autocomplete="off"
+            aria-required="false"
+          />
+        </div>
+
+        <button class="cta-btn" type="submit" id="submit-btn" aria-live="polite">
+          <span id="btn-text">Quero meu lugar na lista</span>
+          <span class="cta-arrow" id="btn-arrow" aria-hidden="true">→</span>
+        </button>
+      </form>
+
+      <!-- CONFIRMAÇÃO -->
+      <div class="form-success" id="form-success" role="status" aria-live="polite" aria-label="Inscrição confirmada">
+        <div class="success-icon" aria-hidden="true">✦</div>
+        <div class="success-title">Você está na lista</div>
+        <p class="success-desc">
+          Quando o curso abrir, você será a primeira a saber — com acesso exclusivo antes do anúncio público.
+        </p>
+        <div class="success-detail">◆ Preço exclusivo de lista garantido</div>
+      </div>
+
+      <div class="form-privacy" aria-label="Nota de privacidade">
+        <span class="form-privacy-dot" aria-hidden="true">◦</span>
+        <span>Seus dados ficam só com a RUAH Society. Você recebe apenas o aviso de abertura e informações do curso.</span>
+      </div>
+
+      <div class="form-divider" aria-hidden="true"></div>
+
+      <div class="fc-beneficios" aria-hidden="true">
+        <div class="fc-beneficio">
+          <span class="fc-beneficio-dot">◆</span>
+          <span>Acesso antes do público geral</span>
+        </div>
+        <div class="fc-beneficio">
+          <span class="fc-beneficio-dot">◆</span>
+          <span>Preço exclusivo de lista</span>
+        </div>
+        <div class="fc-beneficio">
+          <span class="fc-beneficio-dot">◆</span>
+          <span>Janela própria de compra</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 <span>RUAH Society</span> · Todos os direitos reservados</p>
+</footer>
+
+<script>
+  (function() {
+    var SUPABASE_URL = 'https://hwhsixglpcpojrbijnvd.supabase.co';
+    var SUPABASE_KEY = 'sb_publishable_M_pCUqJZRQ4o5afcvcOyLw_EQitLEO9';
+
+    var form      = document.getElementById('waitlist-form');
+    var btn       = document.getElementById('submit-btn');
+    var btnText   = document.getElementById('btn-text');
+    var btnArrow  = document.getElementById('btn-arrow');
+    var successEl = document.getElementById('form-success');
+
+    function validateEmail(v) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v).toLowerCase());
+    }
+
+    function setError(inputId, errorId, show, msg) {
+      var input = document.getElementById(inputId);
+      var error = document.getElementById(errorId);
+      if (show) {
+        input.classList.add('error');
+        input.setAttribute('aria-invalid', 'true');
+        if (msg) error.textContent = msg;
+        error.classList.add('visible');
+      } else {
+        input.classList.remove('error');
+        input.removeAttribute('aria-invalid');
+        error.classList.remove('visible');
+      }
+    }
+
+    function setLoading(loading) {
+      btn.disabled = loading;
+      btn.setAttribute('aria-busy', loading ? 'true' : 'false');
+      btnText.textContent = loading ? 'Enviando…' : 'Quero meu lugar na lista';
+      btnArrow.style.display = loading ? 'none' : 'inline-block';
+    }
+
+    function clearErrors() {
+      setError('nome', 'nome-error', false);
+      setError('email', 'email-error', false);
+    }
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      clearErrors();
+
+      var nome      = document.getElementById('nome').value.trim();
+      var email     = document.getElementById('email').value.trim();
+      var instagram = document.getElementById('instagram').value.trim();
+
+      var valid = true;
+
+      if (!nome) {
+        setError('nome', 'nome-error', true, 'Por favor, informe seu nome.');
+        valid = false;
+      }
+
+      if (!email || !validateEmail(email)) {
+        setError('email', 'email-error', true, 'Por favor, informe um e-mail válido.');
+        valid = false;
+      }
+
+      if (!valid) {
+        var firstError = form.querySelector('.field-input.error');
+        if (firstError) firstError.focus();
+        return;
+      }
+
+      setLoading(true);
+
+      var payload = { nome: nome, email: email };
+      if (instagram) payload.instagram = instagram.replace(/^@/, '');
+
+      fetch(SUPABASE_URL + '/rest/v1/waitlist', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': SUPABASE_KEY,
+          'Authorization': 'Bearer ' + SUPABASE_KEY,
+          'Prefer': 'return=minimal'
+        },
+        body: JSON.stringify(payload)
+      })
+      .then(function(res) {
+        if (res.ok) {
+          form.style.display = 'none';
+          successEl.classList.add('visible');
+          successEl.focus();
+        } else {
+          return res.json().then(function(data) {
+            if (data && data.code === '23505') {
+              setError('email', 'email-error', true, 'Este e-mail já está na lista.');
+              document.getElementById('email').focus();
+            } else {
+              setError('email', 'email-error', true, 'Ocorreu um erro. Tente novamente em instantes.');
+            }
+            setLoading(false);
+          });
+        }
+      })
+      .catch(function() {
+        setError('email', 'email-error', true, 'Erro de conexão. Verifique sua internet e tente novamente.');
+        setLoading(false);
+      });
+    });
+
+    ['nome', 'email'].forEach(function(id) {
+      document.getElementById(id).addEventListener('input', function() {
+        setError(id, id + '-error', false);
+      });
+    });
+  })();
+</script>
+</body>
+</html>
